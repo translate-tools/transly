@@ -28,7 +28,7 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/translate-tools/transly",
+		"url": "git+https://github.com/translate-tools/transly.git",
 		"directory": "packages/transly"
 	},
 	"homepage": "https://github.com/translate-tools/transly",
@@ -55,10 +55,12 @@
 		"transly": "./dist/cli.js"
 	},
 	"main": "./dist/index.cjs",
+	"sideEffects": false,
 	"files": ["dist", "assets", "LICENSE", "README.md"],
 	"scripts": {
 		"build": "tsdown",
 		"test": "vitest",
+		"lint:package": "npx --yes publint",
 		"release": "vitest run && npm run build && npm publish",
 		"example": "cd examples/free && tsx ../../src/cli translate",
 		"preview": "cd examples/free && tsx ../../dist/cli translate",
