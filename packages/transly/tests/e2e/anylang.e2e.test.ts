@@ -1,7 +1,7 @@
 /* eslint-disable @cspell/spellchecker */
-import { MicrosoftTranslator } from 'anylang/translators';
 import { defineConfig } from 'src';
 import { anylangAdapter } from 'src/anylang';
+import { BergamotTranslator } from 'src/bergamotTranslator';
 import { describe, expect, it } from 'vitest';
 
 import { runTranslation } from '../../src/runner';
@@ -24,7 +24,7 @@ const containWords = (words: (string | RegExp)[], ignoreCase = false) =>
 
 vi.setConfig({ testTimeout: 40_000, maxConcurrency: 10 });
 
-describe.sequential('MicrosoftTranslator', () => {
+describe.sequential('BergamotTranslator', () => {
 	const { fs, store } = makeMemFs({
 		'/locales/en/common.json': JSON.stringify({
 			hello: 'Hello',
@@ -39,7 +39,7 @@ describe.sequential('MicrosoftTranslator', () => {
 		}),
 	});
 
-	const translator = anylangAdapter(new MicrosoftTranslator());
+	const translator = anylangAdapter(new BergamotTranslator());
 	const config = defineConfig({
 		sourceLang: 'en',
 		targetLangs: ['ru', 'it'],
@@ -82,8 +82,16 @@ describe.sequential('MicrosoftTranslator', () => {
 
 		expect(store.has('/locales/ru/interpolation.json')).toBe(true);
 		expect(JSON.parse(store.get('/locales/ru/interpolation.json')!)).toEqual({
-			introduction: expect.stringContaining('Меня зовут {{name}}'),
-			strength: expect.stringContaining('{{hangTime}} минут'),
+			introduction: expect.toSatisfy((val) => {
+				expect(val).toEqual(expect.stringContaining('Меня зовут'));
+				expect(val).toEqual(expect.stringContaining('{{name}}'));
+				return true;
+			}),
+			strength: expect.toSatisfy((val) => {
+				expect(val).toEqual(expect.stringContaining('{{hangTime}}'));
+				expect(val).toEqual(expect.stringContaining('минут'));
+				return true;
+			}),
 			rating: expect.toSatisfy((value: string) => {
 				expect(value).toMatch(/размер/i);
 				expect(value).toMatch(/яхт/i);
