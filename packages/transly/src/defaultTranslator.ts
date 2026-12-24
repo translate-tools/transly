@@ -30,14 +30,14 @@ export const createDefaultTranslator = (
 ): TranslateChunkFn => {
 	const FallbackTranslator = createFallbackTranslator([
 		{
-			languages: new Set(BergamotTranslator.getSupportedLanguages()),
-			languageDetection: BergamotTranslator.isSupportedAutoFrom(),
-			translator: new BergamotTranslator(options.bergamot),
-		},
-		{
 			languages: new Set(GoogleTranslator.getSupportedLanguages()),
 			languageDetection: GoogleTranslator.isSupportedAutoFrom(),
 			translator: new GoogleTranslator(options.google),
+		},
+		{
+			languages: new Set(BergamotTranslator.getSupportedLanguages()),
+			languageDetection: BergamotTranslator.isSupportedAutoFrom(),
+			translator: new BergamotTranslator(options.bergamot),
 		},
 	]);
 
