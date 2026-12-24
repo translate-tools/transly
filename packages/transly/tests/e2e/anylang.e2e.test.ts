@@ -8,20 +8,6 @@ import { runTranslation } from '../../src/runner';
 
 import { makeMemFs } from '../stubs/makeMemFs';
 
-const containWords = (words: (string | RegExp)[], ignoreCase = false) =>
-	expect.toSatisfy((value: string) => {
-		expect(value).toBeTypeOf('string');
-		words.forEach((word) => {
-			if (typeof word === 'string' && ignoreCase) {
-				expect(value.toLowerCase()).toMatch(word.toLowerCase());
-			} else {
-				expect(value).toMatch(word);
-			}
-		});
-
-		return true;
-	});
-
 vi.setConfig({ testTimeout: 40_000, maxConcurrency: 10 });
 
 describe.sequential('BergamotTranslator', () => {
@@ -55,8 +41,8 @@ describe.sequential('BergamotTranslator', () => {
 
 		expect(store.has('/locales/ru/interpolation.json')).toBe(true);
 		expect(JSON.parse(store.get('/locales/ru/interpolation.json')!)).toEqual({
-			introduction: containWords(['{{name}}', /меня зовут/i]),
-			strength: containWords(['{{hangTime}}', /минут|мин/i]),
+			introduction: expect.stringContaining('Меня зовут {{name}}'),
+			strength: expect.stringContaining('{{hangTime}} минут'),
 		});
 
 		expect(store.has('/locales/it/interpolation.json')).toBe(true);
@@ -82,23 +68,9 @@ describe.sequential('BergamotTranslator', () => {
 
 		expect(store.has('/locales/ru/interpolation.json')).toBe(true);
 		expect(JSON.parse(store.get('/locales/ru/interpolation.json')!)).toEqual({
-			introduction: expect.toSatisfy((val) => {
-				expect(val).toEqual(expect.stringContaining('Меня зовут'));
-				expect(val).toEqual(expect.stringContaining('{{name}}'));
-				return true;
-			}),
-			strength: expect.toSatisfy((val) => {
-				expect(val).toEqual(expect.stringContaining('{{hangTime}}'));
-				expect(val).toEqual(expect.stringContaining('минут'));
-				return true;
-			}),
-			rating: expect.toSatisfy((value: string) => {
-				expect(value).toMatch(/размер/i);
-				expect(value).toMatch(/яхт/i);
-				expect(value).toMatch(/{{size}}/i);
-
-				return true;
-			}),
+			introduction: expect.stringContaining('Меня зовут {{name}}'),
+			strength: expect.stringContaining('{{hangTime}} минут'),
+			rating: expect.stringContaining('размер {{size}}'),
 		});
 
 		expect(translateChunkSpy).toBeCalledWith(

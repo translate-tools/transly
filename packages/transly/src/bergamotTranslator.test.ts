@@ -23,9 +23,8 @@ describe.sequential('BergamotTranslator', () => {
 			'ru',
 		);
 
-		expect(translation).toContain('{{name}}');
-		expect(translation).toContain('{{hobby}}');
-		expect(translation).toMatch(/меня зовут/i);
+		expect(translation).toContain('Меня зовут {{name}}');
+		expect(translation).toContain('мне нравится {{hobby}}');
 	});
 
 	it('keeps dollar placeholders', async () => {
@@ -77,7 +76,7 @@ describe.sequential('BergamotTranslator', () => {
 	it('keeps placeholders when translating a single text', async () => {
 		const translation = await translator.translate('My name is {{name}}', 'en', 'ru');
 
-		expect(translation).toContain('{{name}}');
+		expect(translation).toContain('Мое имя {{name}}');
 	});
 
 	it('passes empty and whitespace-only texts through untouched', async () => {

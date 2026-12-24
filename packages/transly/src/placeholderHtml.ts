@@ -28,7 +28,7 @@ const markupPattern = /<\/?\w[^>]*>/;
 export type EncodedText = {
 	/** Text to pass to a translator running in HTML mode */
 	html: string;
-	/** Original placeholders in order of appearance */
+	/** Original placeholders with their surrounding whitespace, in order */
 	placeholders: string[];
 };
 
@@ -41,12 +41,18 @@ const escapeAttribute = (value: string) => escapeText(value).replaceAll('"', '&q
  * Inner text for the placeholder element. A translator may move punctuation
  * (`{`, `}`) out of the element and duplicate the element itself, so the inner
  * text is reduced to a plain word: a single token the model keeps inside the
- * element. The exact original text lives in the `source` attribute.
+ * element. The exact source fragment lives in the `source` attribute.
  */
 const toMarkerText = (placeholder: string) => {
 	const text = placeholder.replace(/[^\p{L}\p{N}]+/gu, '');
 	return text.length > 1 ? text : 'placeholder';
 };
+
+/**
+ * Whitespace that survives inside an HTML attribute value: parsers keep spaces
+ * and non-breaking spaces, while tabs and newlines are turned into spaces
+ */
+const isSpace = (char: string) => /[^\S\n\r\t]/.test(char);
 
 const unescapeHtml = (value: string) =>
 	value
@@ -73,7 +79,10 @@ const countValues = (values: readonly string[]) => {
 	return counts;
 };
 
-const isSamePlaceholders = (restored: readonly string[], expected: readonly string[]) => {
+const isSamePlaceholders = (
+	restored: readonly string[],
+	expected: readonly string[],
+) => {
 	if (restored.length !== expected.length) {
 		return false;
 	}
@@ -117,7 +126,10 @@ const assertSamePlaceholders = (
 
 /**
  * Wraps placeholders into `<b source="…">` elements and the text itself into
- * the `<p>` root element, as expected by a translator running in HTML mode
+ * the `<p>` root element, as expected by a translator running in HTML mode.
+ *
+ * Whitespace around a placeholder is recorded in its `source` attribute, so
+ * the translator may drop it without losing the spacing of the source text.
  */
 export const encodeHtmlPlaceholders = (
 	text: string,
@@ -126,22 +138,41 @@ export const encodeHtmlPlaceholders = (
 	const placeholders: string[] = [];
 	let html = '';
 	let cursor = 0;
+	let ownedUntil = 0;
 
 	if (patterns.length > 0) {
-		for (const match of text.matchAll(combinePatterns(patterns))) {
+		const matches = [...text.matchAll(combinePatterns(patterns))];
+
+		for (const [position, match] of matches.entries()) {
 			const placeholder = match[0];
-			const index = match.index ?? cursor;
 
 			if (placeholder.length === 0) {
 				continue;
 			}
 
-			html += escapeText(text.slice(cursor, index));
-			html += `<b source="${escapeAttribute(placeholder)}">`;
+			const start = match.index ?? cursor;
+			const end = start + placeholder.length;
+			const nextStart = matches[position + 1]?.index ?? text.length;
+
+			let leadStart = start;
+			while (leadStart > ownedUntil && isSpace(text[leadStart - 1])) {
+				leadStart -= 1;
+			}
+
+			let trailEnd = end;
+			while (trailEnd < nextStart && isSpace(text[trailEnd])) {
+				trailEnd += 1;
+			}
+
+			const fragment = text.slice(leadStart, trailEnd);
+			ownedUntil = trailEnd;
+
+			html += escapeText(text.slice(cursor, start));
+			html += `<b source="${escapeAttribute(fragment)}">`;
 			html += `${toMarkerText(placeholder)}</b>`;
 
-			placeholders.push(placeholder);
-			cursor = index + placeholder.length;
+			placeholders.push(fragment);
+			cursor = end;
 		}
 	}
 
@@ -151,7 +182,9 @@ export const encodeHtmlPlaceholders = (
 };
 
 /**
- * Restores source text from a translation made in HTML mode
+ * Restores source text from a translation made in HTML mode. Whitespace
+ * around a placeholder comes from its `source` attribute, so it is restored
+ * even when the translator dropped it at the markup boundary
  *
  * @throws Error when the translation is not wrapped in the root element, lost
  * or changed a placeholder, or contains markup we did not put there
@@ -170,21 +203,35 @@ export const decodeHtmlPlaceholders = (
 	const restored: string[] = [];
 	const chunks: string[] = [];
 	let cursor = 0;
+	let swallowLeadingSpace = false;
 
 	for (const match of body.matchAll(placeholderTagPattern)) {
-		const index = match.index ?? cursor;
-		const segment = assertNoMarkup(body.slice(cursor, index), html);
-
-		chunks.push(unescapeHtml(segment));
-
+		const start = match.index ?? cursor;
 		const source = unescapeHtml(match[1]);
-		restored.push(source);
-		chunks.push(source);
 
-		cursor = index + match[0].length;
+		let segment = assertNoMarkup(body.slice(cursor, start), html);
+
+		if (swallowLeadingSpace) {
+			segment = segment.replace(/^\s+/, '');
+		}
+		if (/^\s/.test(source)) {
+			segment = segment.replace(/\s+$/, '');
+		}
+
+		swallowLeadingSpace = /\s$/.test(source);
+
+		restored.push(source);
+		chunks.push(unescapeHtml(segment), source);
+
+		cursor = start + match[0].length;
 	}
 
-	chunks.push(unescapeHtml(assertNoMarkup(body.slice(cursor), html)));
+	let tail = assertNoMarkup(body.slice(cursor), html);
+
+	if (swallowLeadingSpace) {
+		tail = tail.replace(/^\s+/, '');
+	}
+	chunks.push(unescapeHtml(tail));
 
 	assertSamePlaceholders(restored, expectedPlaceholders, html);
 
