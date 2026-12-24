@@ -1,10 +1,10 @@
 import 'dotenv/config';
 
-import { MicrosoftTranslator } from 'anylang/translators';
+import { GoogleTranslator } from 'anylang/translators';
 
 import { defineConfig } from '../../src';
 
-const translator = new MicrosoftTranslator();
+const translator = new GoogleTranslator();
 
 export default defineConfig({
 	debug: true,
