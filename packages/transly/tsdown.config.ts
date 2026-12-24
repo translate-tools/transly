@@ -4,7 +4,6 @@ import { defineConfig } from 'tsdown';
 
 const root = process.cwd();
 
-const publishDir = path.join(root, '.publish');
 const distDir = path.join(root, 'dist');
 
 function copyRecursive(src: string, dest: string) {
@@ -28,15 +27,8 @@ export default defineConfig({
 		{
 			name: 'prepare-publish',
 			closeBundle() {
-				fs.rmSync(publishDir, { recursive: true, force: true });
-				fs.mkdirSync(publishDir, { recursive: true });
-
-				// move dist → publish
-				copyRecursive(distDir, path.join(publishDir, 'dist'));
-
 				// copy metadata
 				for (const file of [
-					'package.json',
 					{ from: '../../assets', to: 'assets' },
 					{ from: '../../README.md', to: 'README.md' },
 					{ from: '../../LICENSE', to: 'LICENSE' },
@@ -48,7 +40,7 @@ export default defineConfig({
 					if (!fs.existsSync(src))
 						throw new Error(`File "${src}" is not found`);
 
-					const writePath = path.join(publishDir, to);
+					const writePath = path.join(distDir, to);
 					if (fs.statSync(src).isDirectory()) {
 						copyRecursive(src, writePath);
 						continue;

@@ -2,5 +2,5 @@
 	// "files.exclude": {
 	// 	"**/.publish": true
 	// },
-	"npm.exclude": ["**/.publish"]
+	// "npm.exclude": ["**/.publish"]
 }
