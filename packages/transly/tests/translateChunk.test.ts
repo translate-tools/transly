@@ -1,4 +1,3 @@
-/* eslint-disable @cspell/spellchecker */
 import { APIConnectionError } from 'openai';
 import { describe, expect, it, vi } from 'vitest';
 

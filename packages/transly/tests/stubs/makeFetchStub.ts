@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/require-await */
-/* eslint-disable @cspell/spellchecker */
 
 /**
  * Builds a minimal OpenAI-compatible chat completion response body.

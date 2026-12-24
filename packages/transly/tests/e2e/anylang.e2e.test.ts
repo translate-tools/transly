@@ -1,4 +1,3 @@
-/* eslint-disable @cspell/spellchecker */
 import { defineConfig } from 'src';
 import { anylangAdapter } from 'src/anylang';
 import { BergamotTranslator } from 'src/bergamotTranslator';

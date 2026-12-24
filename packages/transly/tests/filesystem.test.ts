@@ -1,4 +1,3 @@
-/* eslint-disable @cspell/spellchecker */
 import { fs as memfsFs, vol } from 'memfs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

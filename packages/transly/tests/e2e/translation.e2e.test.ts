@@ -1,4 +1,3 @@
-/* eslint-disable @cspell/spellchecker */
 /**
  * Integration test: real translateChunk wired into runTranslation.
  *

@@ -79,10 +79,7 @@ const countValues = (values: readonly string[]) => {
 	return counts;
 };
 
-const isSamePlaceholders = (
-	restored: readonly string[],
-	expected: readonly string[],
-) => {
+const isSamePlaceholders = (restored: readonly string[], expected: readonly string[]) => {
 	if (restored.length !== expected.length) {
 		return false;
 	}
