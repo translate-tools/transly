@@ -27,13 +27,13 @@ export const configSchema: z.ZodType<Config> = z.object({
 		.object({
 			model: z.string().min(1, 'model must not be empty'),
 			apiKey: z.string().min(1, 'apiKey must not be empty').optional(),
-			baseUrl: z.string().url().optional(),
+			baseUrl: z.url().optional(),
 			systemPrompt: z
-				.function(z.tuple([z.string()]), z.string())
+				.function({ input: [z.string()], output: z.string() })
 				.or(z.string().min(1, 'system prompt must not be empty'))
 				.optional(),
 			contextPrompt: z
-				.function(z.tuple([z.string()]), z.string())
+				.function({ input: [z.string()], output: z.string() })
 				.or(z.string().min(1, 'prompt must not be empty'))
 				.optional(),
 		})
@@ -65,7 +65,7 @@ export async function loadConfigFile(configPath: string): Promise<Config> {
 	const result = configSchema.safeParse(raw);
 
 	if (!result.success) {
-		const messages = result.error.errors
+		const messages = result.error.issues
 			.map((e) => `  - ${e.path.join('.')}: ${e.message}`)
 			.join('\n');
 		throw new Error(`Invalid config:\n${messages}`);

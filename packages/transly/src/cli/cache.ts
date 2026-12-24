@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
 import { existsSync, rmSync } from 'fs';
-import { getCacheDir } from 'src/cache';
-import { loadConfig } from 'src/config';
 import { z } from 'zod';
 
+import { getCacheDir } from '../cache';
 import { fillCacheFromTranslations } from '../cacheUtils';
+import { loadConfig } from '../config';
 import { makeNodeFsAdapter } from '../utils/makeNodeFsAdapter';
 
 const hydrateOptionsSchema = z.object({

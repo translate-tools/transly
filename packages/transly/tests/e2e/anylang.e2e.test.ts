@@ -1,15 +1,15 @@
-import { defineConfig } from 'src';
-import { anylangAdapter } from 'src/anylang';
-import { BergamotTranslator } from 'src/bergamotTranslator';
 import { describe, expect, it } from 'vitest';
 
+import { defineConfig } from '../../src';
+import { anylangAdapter } from '../../src/anylang';
+import { BergamotTranslator } from '../../src/bergamotTranslator';
 import { runTranslation } from '../../src/runner';
 
 import { makeMemFs } from '../stubs/makeMemFs';
 
 vi.setConfig({ testTimeout: 40_000, maxConcurrency: 10 });
 
-describe.sequential('BergamotTranslator', () => {
+describe('BergamotTranslator', () => {
 	const { fs, store } = makeMemFs({
 		'/locales/en/common.json': JSON.stringify({
 			hello: 'Hello',

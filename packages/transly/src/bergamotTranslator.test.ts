@@ -4,7 +4,7 @@ import { BergamotTranslator } from './bergamotTranslator';
 
 vi.setConfig({ testTimeout: 40_000 });
 
-describe.sequential('BergamotTranslator', () => {
+describe('BergamotTranslator', () => {
 	const translator = new BergamotTranslator();
 
 	// Loads the en→ru models once, so downloads stay out of per-test timeouts
@@ -92,7 +92,7 @@ describe.sequential('BergamotTranslator', () => {
 	});
 });
 
-describe.sequential('BergamotTranslator with custom placeholder patterns', () => {
+describe('BergamotTranslator with custom placeholder patterns', () => {
 	const translator = new BergamotTranslator({
 		placeholderPatterns: [/\[\[\w+\]\]/g],
 	});

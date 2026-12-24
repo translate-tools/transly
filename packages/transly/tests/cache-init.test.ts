@@ -1,12 +1,12 @@
-import { fillCacheFromTranslations } from 'src/cacheUtils';
 import { describe, expect, it } from 'vitest';
 
+import { fillCacheFromTranslations } from '../src/cacheUtils';
 import { runTranslation } from '../src/runner';
 import { makeConfig } from './stubs/makeConfig';
 import { makeMemFs } from './stubs/makeMemFs';
 import { makeMockTranslate, type TranslateCallLog } from './stubs/makeTranslate';
 
-describe.sequential('Rebuild the cache', () => {
+describe('Rebuild the cache', () => {
 	const config = makeConfig();
 	const { fs, store } = makeMemFs({
 		'/locales/en/notes.json': JSON.stringify({
