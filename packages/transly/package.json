@@ -1,19 +1,35 @@
 {
 	"name": "transly",
 	"version": "1.0.0",
-	"description": "Cache-driven incremental translation (via LLM, GoogleTranslate, etc.)",
+	"description": "i18n CLI that translates JSON locale files incrementally with an LLM or free machine translation — content-hash cache skips unchanged strings.",
 	"keywords": [
 		"i18n",
-		"i18next",
+		"i18n-cli",
 		"internationalization",
-		"translation",
 		"localization",
 		"l10n",
-		"globalization"
+		"translate",
+		"translation",
+		"translator",
+		"json-translation",
+		"locale",
+		"locales",
+		"i18next",
+		"llm",
+		"openai",
+		"gpt",
+		"machine-translation",
+		"auto-translate",
+		"google-translate",
+		"bergamot",
+		"cli",
+		"incremental",
+		"typescript"
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/translate-tools/transly"
+		"url": "https://github.com/translate-tools/transly",
+		"directory": "packages/transly"
 	},
 	"homepage": "https://github.com/translate-tools/transly",
 	"bugs": {
@@ -66,14 +82,36 @@
 	"module": "./dist/index.js",
 	"exports": {
 		".": {
-			"import": "./dist/index.js",
-			"require": "./dist/index.cjs"
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./runner": {
+			"import": {
+				"types": "./dist/runner.d.ts",
+				"default": "./dist/runner.js"
+			},
+			"require": {
+				"types": "./dist/runner.d.cts",
+				"default": "./dist/runner.cjs"
+			}
 		},
 		"./cli": {
-			"import": "./dist/cli.js",
-			"require": "./dist/cli.cjs"
+			"import": {
+				"types": "./dist/cli.d.ts",
+				"default": "./dist/cli.js"
+			},
+			"require": {
+				"types": "./dist/cli.d.cts",
+				"default": "./dist/cli.cjs"
+			}
 		},
 		"./package.json": "./package.json"
 	},
-	"types": "./dist/index.d.cts"
+	"types": "./dist/index.d.ts"
 }

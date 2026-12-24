@@ -14,11 +14,14 @@ function copyRecursive(src: string, dest: string) {
 export default defineConfig({
 	entry: {
 		index: 'src/index.ts',
+		runner: 'src/runner.ts',
 		cli: 'src/cli/index.ts',
 	},
 	format: ['esm', 'cjs'],
 	dts: true,
-	exports: true,
+	// `exports`/`types` in package.json are maintained by hand: the generated
+	// form has no per-format `types` conditions, which dual builds require.
+	exports: false,
 	hash: false,
 
 	plugins: [
@@ -34,6 +37,7 @@ export default defineConfig({
 				// copy metadata
 				for (const file of [
 					'package.json',
+					{ from: '../../assets', to: 'assets' },
 					{ from: '../../README.md', to: 'README.md' },
 					{ from: '../../LICENSE', to: 'LICENSE' },
 				]) {
@@ -45,6 +49,11 @@ export default defineConfig({
 						throw new Error(`File "${src}" is not found`);
 
 					const writePath = path.join(publishDir, to);
+					if (fs.statSync(src).isDirectory()) {
+						copyRecursive(src, writePath);
+						continue;
+					}
+
 					fs.mkdirSync(path.dirname(path.resolve(writePath)), {
 						recursive: true,
 					});
