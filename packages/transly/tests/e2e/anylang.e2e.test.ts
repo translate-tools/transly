@@ -1,30 +1,15 @@
-/* eslint-disable @cspell/spellchecker */
-import { MicrosoftTranslator } from 'anylang/translators';
 import { defineConfig } from 'src';
 import { anylangAdapter } from 'src/anylang';
+import { BergamotTranslator } from 'src/bergamotTranslator';
 import { describe, expect, it } from 'vitest';
 
 import { runTranslation } from '../../src/runner';
 
 import { makeMemFs } from '../stubs/makeMemFs';
 
-const containWords = (words: (string | RegExp)[], ignoreCase = false) =>
-	expect.toSatisfy((value: string) => {
-		expect(value).toBeTypeOf('string');
-		words.forEach((word) => {
-			if (typeof word === 'string' && ignoreCase) {
-				expect(value.toLowerCase()).toMatch(word.toLowerCase());
-			} else {
-				expect(value).toMatch(word);
-			}
-		});
-
-		return true;
-	});
-
 vi.setConfig({ testTimeout: 40_000, maxConcurrency: 10 });
 
-describe.sequential('MicrosoftTranslator', () => {
+describe.sequential('BergamotTranslator', () => {
 	const { fs, store } = makeMemFs({
 		'/locales/en/common.json': JSON.stringify({
 			hello: 'Hello',
@@ -39,7 +24,7 @@ describe.sequential('MicrosoftTranslator', () => {
 		}),
 	});
 
-	const translator = anylangAdapter(new MicrosoftTranslator());
+	const translator = anylangAdapter(new BergamotTranslator());
 	const config = defineConfig({
 		sourceLang: 'en',
 		targetLangs: ['ru', 'it'],
@@ -55,8 +40,8 @@ describe.sequential('MicrosoftTranslator', () => {
 
 		expect(store.has('/locales/ru/interpolation.json')).toBe(true);
 		expect(JSON.parse(store.get('/locales/ru/interpolation.json')!)).toEqual({
-			introduction: containWords(['{{name}}', /меня зовут/i]),
-			strength: containWords(['{{hangTime}}', /минут|мин/i]),
+			introduction: expect.stringContaining('Меня зовут {{name}}'),
+			strength: expect.stringContaining('{{hangTime}} минут'),
 		});
 
 		expect(store.has('/locales/it/interpolation.json')).toBe(true);
@@ -84,13 +69,7 @@ describe.sequential('MicrosoftTranslator', () => {
 		expect(JSON.parse(store.get('/locales/ru/interpolation.json')!)).toEqual({
 			introduction: expect.stringContaining('Меня зовут {{name}}'),
 			strength: expect.stringContaining('{{hangTime}} минут'),
-			rating: expect.toSatisfy((value: string) => {
-				expect(value).toMatch(/размер/i);
-				expect(value).toMatch(/яхт/i);
-				expect(value).toMatch(/{{size}}/i);
-
-				return true;
-			}),
+			rating: expect.stringContaining('размер {{size}}'),
 		});
 
 		expect(translateChunkSpy).toBeCalledWith(

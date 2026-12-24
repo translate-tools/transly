@@ -78,7 +78,7 @@ npx transly translate
 
 ## Free translation (no LLM)
 
-If you omit the `llm` block entirely, transly falls back to Microsoft Translator via the [`anylang`](https://www.npmjs.com/package/anylang) package — no API key required. This is convenient for quick tests or non-critical projects, but the translation quality is noticeably lower than what a well-prompted LLM produces.
+If you omit the `llm` block entirely, transly translates with on-device [Bergamot](https://github.com/browsermt/bergamot-translator) models via the [`anylang`](https://www.npmjs.com/package/anylang) package and falls back to [Google Translate](https://translate.google.com) for language pairs without a model or when the local engine fails. No API key is required; models are downloaded on first use and cached locally. Placeholder syntaxes (`{{name}}`, `$name`, `${name}`, `{name}`, `%s`, `%(name)s`, `<%= name %>`) are protected from the engine, so they survive translation intact.
 
 ```ts
 import { defineConfig } from 'transly';
@@ -246,6 +246,8 @@ type ProgressEvent =
 **`defineConfig(config)`** — identity helper that provides TypeScript types when writing `.ts` config files.
 
 **`anylangAdapter(translator)`** — wraps any `anylang`-compatible translator instance into a `translateChunk` function.
+
+**`createDefaultTranslator(options?)`** — the free translator used when neither `llm` nor `translateChunk` is configured: local `BergamotTranslator` (placeholder-safe) with Google Translate as fallback.
 
 ## Comparison
 

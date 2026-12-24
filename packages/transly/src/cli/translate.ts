@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-import { MicrosoftTranslator } from 'anylang/translators/index.js';
 import { Command } from 'commander';
-import { anylangAdapter } from 'src/anylang';
 import { loadConfig } from 'src/config';
 import { z } from 'zod';
 
 import { getCacheDir } from '../cache';
 import { DEFAULT_CONCURRENCY } from '../concurrency';
+import { createDefaultTranslator } from '../defaultTranslator';
 import { translateChunk } from '../llm';
 import { ProgressRenderer } from '../progressRenderer';
 import { runTranslation } from '../runner';
@@ -63,11 +62,7 @@ export default function (program: Command) {
 			let translator = config.translateChunk;
 			if (!translator) {
 				if (config.llm) translator = translateChunk;
-				else
-					translator = anylangAdapter(
-						new MicrosoftTranslator(),
-						MicrosoftTranslator.getSupportedLanguages(),
-					);
+				else translator = createDefaultTranslator();
 			}
 
 			try {

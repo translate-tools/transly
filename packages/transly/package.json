@@ -1,21 +1,37 @@
 {
 	"name": "transly",
-	"version": "1.0.0",
-	"description": "Cache-driven incremental translation (via LLM, GoogleTranslate, etc.)",
+	"version": "1.1.0",
+	"description": "i18n CLI that translates JSON locale files incrementally with an LLM or free machine translation — content-hash cache skips unchanged strings.",
 	"keywords": [
 		"i18n",
-		"i18next",
+		"i18n-cli",
 		"internationalization",
-		"translation",
 		"localization",
 		"l10n",
-		"globalization"
+		"translate",
+		"translation",
+		"translator",
+		"json-translation",
+		"locale",
+		"locales",
+		"i18next",
+		"llm",
+		"openai",
+		"gpt",
+		"machine-translation",
+		"auto-translate",
+		"google-translate",
+		"bergamot",
+		"cli",
+		"incremental",
+		"typescript"
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/translate-tools/transly"
+		"url": "git+https://github.com/translate-tools/transly.git",
+		"directory": "packages/transly"
 	},
-	"homepage": "https://github.com/translate-tools/transly",
+	"homepage": "https://linguister.io",
 	"bugs": {
 		"url": "https://github.com/translate-tools/transly/issues"
 	},
@@ -36,20 +52,22 @@
 		}
 	},
 	"bin": {
-		"transly": "./dist/cli.js"
+		"transly": "./dist/cli.mjs"
 	},
 	"main": "./dist/index.cjs",
+	"sideEffects": false,
 	"files": ["dist", "assets", "LICENSE", "README.md"],
 	"scripts": {
 		"build": "tsdown",
 		"test": "vitest",
-		"release": "vitest run && npm run build && npm publish .publish",
+		"lint:package": "npx --yes publint .publish",
+		"release": "vitest run && npm run build && npm run lint:package && npm publish .publish",
 		"example": "cd examples/free && tsx ../../src/cli translate",
 		"preview": "cd examples/free && tsx ../../dist/cli translate",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"anylang": "^3.3.3",
+		"anylang": "^5.0.3",
 		"commander": "^14.0.0",
 		"find-up": "^8.0.0",
 		"openai": "^6.34.0",
@@ -63,15 +81,37 @@
 		"typescript": "^5.9.3",
 		"vitest": "^3.0.0"
 	},
-	"module": "./dist/index.js",
+	"module": "./dist/index.mjs",
 	"exports": {
 		".": {
-			"import": "./dist/index.js",
-			"require": "./dist/index.cjs"
+			"import": {
+				"types": "./dist/index.d.mts",
+				"default": "./dist/index.mjs"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./runner": {
+			"import": {
+				"types": "./dist/runner.d.mts",
+				"default": "./dist/runner.mjs"
+			},
+			"require": {
+				"types": "./dist/runner.d.cts",
+				"default": "./dist/runner.cjs"
+			}
 		},
 		"./cli": {
-			"import": "./dist/cli.js",
-			"require": "./dist/cli.cjs"
+			"import": {
+				"types": "./dist/cli.d.mts",
+				"default": "./dist/cli.mjs"
+			},
+			"require": {
+				"types": "./dist/cli.d.cts",
+				"default": "./dist/cli.cjs"
+			}
 		},
 		"./package.json": "./package.json"
 	},
