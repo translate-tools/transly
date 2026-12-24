@@ -61,7 +61,7 @@
 		"build": "tsdown",
 		"test": "vitest",
 		"lint:package": "npx --yes publint .publish",
-		"release": "vitest run && npm run build && npm publish .publish",
+		"release": "vitest run && npm run build && npm run lint:package && npm publish .publish",
 		"example": "cd examples/free && tsx ../../src/cli translate",
 		"preview": "cd examples/free && tsx ../../dist/cli translate",
 		"typecheck": "tsc --noEmit"
