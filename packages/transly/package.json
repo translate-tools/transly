@@ -31,7 +31,7 @@
 		"url": "git+https://github.com/translate-tools/transly.git",
 		"directory": "packages/transly"
 	},
-	"homepage": "https://github.com/translate-tools/transly",
+	"homepage": "https://linguister.io",
 	"bugs": {
 		"url": "https://github.com/translate-tools/transly/issues"
 	},
