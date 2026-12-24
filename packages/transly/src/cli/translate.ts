@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
-import { loadConfig } from 'src/config';
 import { z } from 'zod';
 
 import { getCacheDir } from '../cache';
 import { DEFAULT_CONCURRENCY } from '../concurrency';
+import { loadConfig } from '../config';
 import { createDefaultTranslator } from '../defaultTranslator';
 import { translateChunk } from '../llm';
 import { ProgressRenderer } from '../progressRenderer';

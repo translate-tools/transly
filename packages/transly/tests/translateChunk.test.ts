@@ -268,7 +268,7 @@ describe('malformed responses', () => {
 		);
 
 		await expect(translateChunk(items, 'de', makeConfig())).rejects.toThrow(
-			'Expected object, received array',
+			'Invalid input: expected record, received array',
 		);
 	});
 

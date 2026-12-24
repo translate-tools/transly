@@ -4,9 +4,9 @@
  * fetch is stubbed at the global level so no real network calls are made.
  * Everything else — cache, filesystem, chunking, flattening — runs for real.
  */
-import { defineConfig } from 'src';
 import { describe, expect, it } from 'vitest';
 
+import { defineConfig } from '../../src';
 import { translateChunk } from '../../src/llm';
 import { runTranslation } from '../../src/runner';
 
@@ -47,7 +47,7 @@ describe.skipIf(isE2EEnabled).concurrent('i18n locale files translation', () => 
 			];
 
 	cheapLLMTranslators.map((model) =>
-		describe.sequential(model, () => {
+		describe(model, { concurrent: false }, () => {
 			const { fs, store } = makeMemFs({
 				'/locales/en/common.json': JSON.stringify({
 					hello: 'Hello',

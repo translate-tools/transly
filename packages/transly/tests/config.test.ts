@@ -1,7 +1,7 @@
-import { Config } from 'src/types';
 import { describe, expect, it } from 'vitest';
 
 import { configSchema } from '../src/config';
+import type { Config } from '../src/types';
 
 const validConfig = {
 	sourceLang: 'en',
@@ -96,7 +96,7 @@ describe('Config schema validation', () => {
 		});
 		expect(result.success).toBe(false);
 		if (!result.success) {
-			expect(result.error.errors.length).toBeGreaterThan(1);
+			expect(result.error.issues.length).toBeGreaterThan(1);
 		}
 	});
 });

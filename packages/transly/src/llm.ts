@@ -155,7 +155,7 @@ export async function translateChunk(
 	}
 
 	// Validate that all expected keys are present and values are strings
-	const translations = z.record(z.string()).parse(parsedJson);
+	const translations = z.record(z.string(), z.string()).parse(parsedJson);
 	const result: LlmTranslationResponse = {};
 	for (const item of items) {
 		const value = translations[item.key];
