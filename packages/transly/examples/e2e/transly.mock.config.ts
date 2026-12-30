@@ -1,24 +1,14 @@
-import 'dotenv/config';
+import { FakeTranslator } from 'anylang/translators';
+import { anylangAdapter, defineConfig } from 'transly';
 
-import { defineConfig } from 'transly';
-
-export const waitRandom = async (minMs = 50, maxMs = 3000) => {
-	const delay = Math.floor(Math.random() * (maxMs - minMs + 1)) + minMs;
-	return new Promise((resolve) => setTimeout(resolve, delay));
-};
-
+/**
+ * Offline, deterministic translator for demos and smoke tests: every string
+ * comes back as `*[source-target]Text`.
+ * `npx transly translate -c transly.mock.config.ts`
+ */
 export default defineConfig({
-	debug: true,
-
 	sourceLang: 'en',
-	targetLangs: ['cs', 'da', 'de', 'es', 'fr', 'hu', 'it', 'ja'],
+	targetLangs: ['de', 'es', 'fr', 'ja', 'ru'],
 	localesDir: './locales',
-
-	maxBatchSize: 5,
-	async translateChunk(items, language) {
-		await waitRandom();
-		return Object.fromEntries(
-			items.map((item) => [item.key, `[${language}] ${item.value}`]),
-		);
-	},
+	translateChunk: anylangAdapter(new FakeTranslator()),
 });

@@ -3,5 +3,8 @@
 	"nested": {
 		"world": "World"
 	},
-	"languages": ["cs", "da", "de", "es", "fr", "hu", "it", "ja"]
+	"actions": {
+		"save": "Save",
+		"cancel": "Cancel"
+	}
 }

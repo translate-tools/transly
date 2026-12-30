@@ -1,27 +1,15 @@
-import 'dotenv/config';
-
 import { GoogleTranslator } from 'anylang/translators';
-import { defineConfig } from 'transly';
+import { anylangAdapter, defineConfig } from 'transly';
 
-const translator = new GoogleTranslator();
-
+/**
+ * Plug a specific service from anylang:
+ * `npx transly translate -c transly.anylang.config.ts`
+ */
 export default defineConfig({
-	debug: true,
-
 	sourceLang: 'en',
-	targetLangs: ['cs', 'da', 'de', 'es', 'fr', 'hu', 'it', 'ja'],
+	targetLangs: ['de', 'es', 'fr', 'ja', 'ru'],
 	localesDir: './locales',
-
-	maxBatchSize: 5,
-	async translateChunk(items, language, config) {
-		const translations = await translator.translateBatch(
-			items.map((item) => item.value),
-			config.sourceLang,
-			language,
-		);
-
-		return Object.fromEntries(
-			items.map((item, index) => [item.key, translations[index]]),
-		);
-	},
+	// Free endpoints rate-limit parallel requests
+	concurrency: 2,
+	translateChunk: anylangAdapter(new GoogleTranslator()),
 });

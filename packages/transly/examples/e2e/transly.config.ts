@@ -1,9 +1,13 @@
 import { defineConfig } from 'transly';
 
+/**
+ * Default setup: `npx transly translate` finds this file automatically and
+ * translates with the built-in free translator, so no API key is required.
+ */
 export default defineConfig({
 	sourceLang: 'en',
-	targetLangs: ['cs', 'da', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'ru'],
+	targetLangs: ['de', 'es', 'fr', 'ja', 'ru'],
 	localesDir: './locales',
-	maxBatchSize: 50,
-	debug: true,
+	// Free endpoints rate-limit parallel requests
+	concurrency: 2,
 });
