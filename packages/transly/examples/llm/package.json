@@ -1,0 +1,9 @@
+{
+	"name": "transly-example-llm",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"dotenv": "^17.4.2",
+		"transly": "^2.0.0"
+	}
+}
