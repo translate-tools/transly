@@ -1,0 +1,13 @@
+{
+	"name": "transly-example-anylang",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"translate": "transly translate"
+	},
+	"dependencies": {
+		"anylang": "^5.0.3",
+		"dotenv": "^17.4.2",
+		"transly": "^2.0.0"
+	}
+}

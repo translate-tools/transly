@@ -61,9 +61,8 @@
 		"build": "tsdown",
 		"test": "vitest",
 		"lint:package": "npx --yes publint .publish",
+		"e2e": "npm pack .publish && mv transly-*.tgz transly.tgz && smokehouse",
 		"release": "vitest run && npm run build && npm run lint:package && npm publish .publish",
-		"example": "cd examples/free && tsx ../../src/cli translate",
-		"preview": "cd examples/free && tsx ../../dist/cli translate",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
@@ -77,6 +76,7 @@
 		"@types/node": "^22.0.0",
 		"dotenv": "^17.4.2",
 		"memfs": "^4.0.0",
+		"smokehouse": "file:../../../smokehouse/smokehouse-0.8.0.tgz",
 		"tsdown": "^0.12.0",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"

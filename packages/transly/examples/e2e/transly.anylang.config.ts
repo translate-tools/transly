@@ -1,8 +1,7 @@
 import 'dotenv/config';
 
 import { GoogleTranslator } from 'anylang/translators';
-
-import { defineConfig } from '../../src';
+import { defineConfig } from 'transly';
 
 const translator = new GoogleTranslator();
 

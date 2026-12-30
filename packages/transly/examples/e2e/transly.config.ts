@@ -1,4 +1,4 @@
-import { defineConfig } from '../../src';
+import { defineConfig } from 'transly';
 
 export default defineConfig({
 	sourceLang: 'en',
