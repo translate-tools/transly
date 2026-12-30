@@ -1,7 +1,7 @@
 import { defineConfig } from 'smokehouse';
 
 export default defineConfig({
-	node: ['latest'],
+	node: ['lts'],
 	packages: [{ file: 'transly.tgz' }],
 	log: 'verbose',
 	tasks: [
