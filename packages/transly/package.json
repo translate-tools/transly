@@ -63,7 +63,7 @@
 		"lint:package": "npx --yes publint .publish",
 		"e2e:pack": "npm run build && npm pack .publish && mv transly-*.tgz transly.tgz",
 		"e2e": "npm run e2e:pack && smokehouse",
-		"e2e:llm": "npm run e2e:pack && smokehouse --config smoke.llm.config.ts",
+		"e2e:llm": "npm run e2e:pack && smokehouse --config smoke.llm.config.yml",
 		"release": "vitest run && npm run build && npm run lint:package && npm publish .publish",
 		"typecheck": "tsc --noEmit"
 	},

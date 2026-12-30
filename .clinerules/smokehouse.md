@@ -1,6 +1,7 @@
 ---
 paths:
   - packages/transly/smoke*.config.ts
+  - packages/transly/smoke*.config.yml
   - packages/transly/examples/**
 ---
 
@@ -13,9 +14,9 @@ steps there, so every task is an end-to-end test of the artifact users install.
 ## Layout
 
 - `packages/transly/smoke.config.ts` — offline suite, `npm run e2e`.
-- `packages/transly/smoke.llm.config.ts` — opt-in suite needing
+- `packages/transly/smoke.llm.config.yml` — opt-in suite needing
   `OPENAI_API_KEY`, `npm run e2e:llm` (run explicitly with
-  `smokehouse --config smoke.llm.config.ts`).
+  `smokehouse --config smoke.llm.config.yml`).
 - `packages/transly/examples/<name>/` — example projects (fixtures and usage
   docs at once), each self-contained: `package.json`, `.gitignore` for
   generated output, README with how to run it.
@@ -34,11 +35,14 @@ steps there, so every task is an end-to-end test of the artifact users install.
   a source string, add a key), put a script in the example directory
   (`examples/e2e/scripts/set-locale-string.js`) and invoke it with plain
   arguments from `run:`.
-- For opt-in suites (credentials, network): export a plain object from
-  `defineConfig`, throw at module top level when the env var is missing (never
-  a config factory), and forward env with `env:` — ambient env is not
-  forwarded to runs unless declared; `${{ vars.NAME }}` reads a
-  manifest-visible value.
+- Prefer a YAML manifest (`smoke*.config.yml`) over a TS config: `.yml` is the
+  only YAML extension smokehouse accepts (`--config` rejects `.yaml`). For
+  opt-in suites (credentials, network) forward env with `env:` and read
+  credentials through `${{ vars.NAME }}` — manifest-visible names come from the
+  optional auto `.env` in `--src`, `envFile:` and ambient env, while auto
+  `.env` keys reach `vars` only and never enter the run env. An unknown
+  `vars`/`env` name is a config error, so a missing credential fails at config
+  load.
 - Keep task names short, lowercase and slug-friendly (`smoke cache hydrate`).
 
 ## Steps and assertions

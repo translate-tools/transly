@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../node_modules/smokehouse/smokehouse.schema.json
+log: verbose
+node: latest
+packages:
+  - transly.tgz
+
+tasks:
+  - name: llm translation
+    dir: examples/llm
+    artifacts:
+      - locales
+    env:
+      OPENAI_API_KEY: "${{ vars.E2E_OPENAI_API_KEY }}"
+      LLM_CONTEXT: "${{ matrix.context }}"
+    matrix:
+      # Each matrix value is the app context passed to transly as LLM_CONTEXT
+      context:
+        - "Great Britain tone of voice. Long messages is preferred"
+        - "Rude tone. You hate a reader"
+        - "Messages must be written in leet style (1337)"
+    run:
+      # Translation log
+      - command: npx transly translate
+        log: compact
+        expect:
+          contains: "[done]  [ru] ui: 7 key"
+
+      # Translation results
+      - command: cat locales/ru/emails.json
+        expect:
+          all:
+            - contains: "{{name}}"
+
+      - command: cat locales/fr/emails.json
+        expect:
+          all:
+            - contains: "{{name}}"
