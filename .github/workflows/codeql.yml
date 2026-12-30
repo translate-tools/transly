@@ -2,9 +2,9 @@ name: CodeQL
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    types: [ opened, synchronize, reopened ]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 jobs:
@@ -31,6 +31,7 @@ jobs:
       - run: npm run lint
       - run: npm test --workspaces --if-present
       - run: npm run build --workspaces --if-present
+      - run: npm run e2e --workspaces --if-present
 
   analyze:
     name: Analyze
@@ -48,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [ "javascript" ]
+        language: ["javascript"]
 
     steps:
       - uses: actions/checkout@v6
