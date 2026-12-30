@@ -61,7 +61,7 @@
 		"build": "tsdown",
 		"test": "vitest",
 		"lint:package": "npx --yes publint .publish",
-		"e2e": "npm pack .publish && mv transly-*.tgz transly.tgz && smokehouse",
+		"e2e": "npm run build && npm pack .publish && mv transly-*.tgz transly.tgz && smokehouse",
 		"release": "vitest run && npm run build && npm run lint:package && npm publish .publish",
 		"typecheck": "tsc --noEmit"
 	},
