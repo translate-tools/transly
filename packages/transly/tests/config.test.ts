@@ -1,6 +1,7 @@
+import path from 'path';
 import { describe, expect, it } from 'vitest';
 
-import { configSchema } from '../src/config';
+import { configSchema, loadConfigFile } from '../src/config';
 import type { Config } from '../src/types';
 
 const validConfig = {
@@ -98,5 +99,31 @@ describe('Config schema validation', () => {
 		if (!result.success) {
 			expect(result.error.issues.length).toBeGreaterThan(1);
 		}
+	});
+});
+
+describe('Config file loading', () => {
+	it('loads a TypeScript config that imports a package subpath without extension', async () => {
+		const config = await loadConfigFile(
+			path.join(import.meta.dirname, 'fixtures', 'config-anylang.ts'),
+		);
+
+		expect(config.targetLangs).toEqual(['ru']);
+		expect(config.translateChunk).toBeTypeOf('function');
+
+		const translations = await config.translateChunk!(
+			[{ key: 'hello', value: 'Hello' }],
+			'ru',
+			config,
+		);
+		expect(translations).toEqual({ hello: '*[en-ru]Hello' });
+	});
+
+	it('loads a CommonJS config', async () => {
+		const config = await loadConfigFile(
+			path.join(import.meta.dirname, 'fixtures', 'config-cjs.cjs'),
+		);
+
+		expect(config.targetLangs).toEqual(['de']);
 	});
 });

@@ -1,4 +1,5 @@
 import { findUp } from 'find-up';
+import { createJiti } from 'jiti';
 import { resolve } from 'path';
 import { z } from 'zod';
 
@@ -43,9 +44,13 @@ export const configSchema: z.ZodType<Config> = z.object({
 });
 
 /**
- * Dynamically imports an ESM config file and validates it with Zod.
+ * Loads a config file and validates it with Zod.
  *
- * @param configPath - Absolute or relative path to the config file (e.g. "./i18n.config.js")
+ * The file is loaded through jiti, which transpiles TypeScript and resolves
+ * imports like a bundler does (extensionless and directory subpaths), so
+ * configs may use plain package specifiers such as `anylang/translators`.
+ *
+ * @param configPath - Absolute or relative path to the config file (e.g. "./i18n.config.ts")
  * @returns Validated Config object
  * @throws ZodError if the config is invalid, or Error if the file cannot be loaded
  */
@@ -53,9 +58,9 @@ export async function loadConfigFile(configPath: string): Promise<Config> {
 	let raw: unknown;
 
 	try {
-		const module = (await import(configPath)) as { default?: unknown };
-		// Support both `export default` and `module.exports =`
-		raw = module.default ?? module;
+		const jiti = createJiti(import.meta.url);
+		// Supports both `export default` and `module.exports =`
+		raw = await jiti.import(configPath, { default: true });
 	} catch (err) {
 		throw new Error(
 			`Failed to load config from "${configPath}": ${err instanceof Error ? err.message : String(err)}`,

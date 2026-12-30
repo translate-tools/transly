@@ -32,5 +32,24 @@ export default defineConfig({
 				// },
 			],
 		},
+		{
+			name: 'smoke anylang config',
+			dir: 'examples/e2e',
+			run: [
+				'npx transly translate -c transly.anylang-fake.config.ts',
+				{
+					command: 'cat locales-fake/ru/common.json',
+					expect: {
+						all: [
+							{
+								matches: {
+									pattern: '\\*\\[en-ru\\]Hello',
+								},
+							},
+						],
+					},
+				},
+			],
+		},
 	],
 });
