@@ -13,6 +13,9 @@
   (tsdown, esm + cjs into `dist/`).
 - When presenting changes, attach the relevant verification subset and
   what to check; never declare done without it.
+- Never write `.js` suffixes in source imports, and never require users to
+  write them in configs: resolution belongs to the build (tsdown
+  `deps.resolveDepSubpath`) and the config loader (jiti).
 
 # Communication
 

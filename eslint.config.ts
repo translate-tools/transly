@@ -59,7 +59,7 @@ export default defineConfig(
 
 			// Spellcheck
 			'@cspell/spellchecker': [
-				'warn',
+				'error',
 				{
 					cspell: {
 						dictionaries: ['softwareTerms'],

@@ -23,6 +23,17 @@ export default defineConfig({
 	// form has no per-format `types` conditions, which dual builds require.
 	exports: false,
 	hash: false,
+	// Keep `.js`/`.cjs` output names, which package.json `exports` points at
+	fixedExtension: false,
+	// Dependencies without an `exports` map (e.g. anylang) are resolvable in
+	// plain Node ESM only by their full file path, so rewrite their subpath
+	// imports at emit time instead of in source
+	deps: {
+		resolveDepSubpath: true,
+		// Nothing from node_modules may be bundled: a runtime dependency placed
+		// in devDependencies would otherwise be inlined and break at install time
+		onlyBundle: [],
+	},
 
 	plugins: [
 		{

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../node_modules/smokehouse/smokehouse.schema.json
+log: verbose
+node: latest
+packages:
+  - transly.tgz
+
+tasks:
+  # One source copy, one translation per voice: the same namespaces come out in
+  # a different tone for each LLM_CONTEXT, so the artifacts show the contrast
+  - name: llm tone of voice
+    dir: examples/llm
+    artifacts:
+      - locales
+    env:
+      OPENAI_API_KEY: "${{ vars.E2E_OPENAI_API_KEY }}"
+      LLM_CONTEXT: "${{ matrix.context }}"
+    matrix:
+      # Each matrix value is the app context and voice passed to transly as LLM_CONTEXT
+      context:
+        - "A British fishing app. Long, chatty sentences and British spelling."
+        - "Rude tone. You hate the reader and want them to close the app."
+        - "Leet speak (1337). Replace letters with digits, keep placeholders intact."
+        - "Extremely formal legal register. Third person, no contractions."
+    run:
+      # Translation log
+      - command: npx transly translate
+        log: compact
+        expect:
+          contains: "[done]  [ru] ui: 12 key"
+
+      # Translation results: nesting and placeholders survive every voice
+      - command: cat locales/ru/ui.json
+        expect:
+          all:
+            - contains: "catchLog"
+            - contains: "{{count}}"
+
+      - command: cat locales/fr/chat.json
+        expect:
+          all:
+            - contains: "quickReplies"
+            - contains: "{{name}}"
+
+      - command: cat locales/ru/emails.json
+        expect:
+          all:
+            - contains: "{{name}}"

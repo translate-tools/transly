@@ -1,0 +1,24 @@
+{
+	"nav": {
+		"home": "Home",
+		"trips": "Trips",
+		"catchLog": "Catch log"
+	},
+	"actions": {
+		"saveDraft": "Save draft",
+		"shareCatch": "Share this catch",
+		"deleteAccount": "Delete my account"
+	},
+	"empty": {
+		"trips": "No trips yet. Tell us where you went and we'll remember the rest — the tide, the weather and which fly did the trick.",
+		"catches": "Nothing in the catch log for this season yet. Drop a line and your first catch will show up right here."
+	},
+	"toasts": {
+		"saved": "Saved. Tight lines!",
+		"offline": "You're offline. Your log is safe on this device and will sync the moment you get signal again.",
+		"deleted": "That trip is gone for good, {{name}}: {{photos}} photos and every catch in it, wiped without a trace. We won't ask twice."
+	},
+	"confirm": {
+		"deleteAccount": "This permanently deletes {{count}} trips, their photos and your whole catch log. There is no undo and we cannot bring anything back — are you absolutely sure?"
+	}
+}

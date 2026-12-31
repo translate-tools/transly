@@ -1,0 +1,14 @@
+{
+	"name": "transly-example",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"translate": "transly translate",
+		"translate:anylang": "transly translate -c transly.anylang.config.ts",
+		"translate:mock": "transly translate -c transly.mock.config.ts"
+	},
+	"dependencies": {
+		"anylang": "^5.0.3",
+		"transly": "^2.0.0"
+	}
+}

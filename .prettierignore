@@ -1,6 +1,7 @@
 # thirdparty
 node_modules
 **/node_modules
+packages/transly/examples
 
 # artifacts
 out

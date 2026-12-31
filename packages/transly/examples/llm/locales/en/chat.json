@@ -1,0 +1,19 @@
+{
+	"greeting": "Hi {{name}}, how can I help you today?",
+	"typing": "One moment — I'm pulling up your log.",
+	"apology": "Sorry about that. Something went wrong on our side, not yours, and I'd like to fix it before your next trip.",
+	"waiting": "Still with me? I've been through the receipts and I think I've found where your trip went.",
+	"askDetails": "Could you tell me which trip you mean and roughly when you noticed the problem?",
+	"resolved": "All sorted! I've put {{count}} entries back into your log, so everything should be exactly where you left it. Anything else I can do for you?",
+	"handoff": "I'm passing you to a colleague who knows the river systems better than I do. They'll pick this up in about {{minutes}} minutes.",
+	"rating": "How did we do? Tap a star — honest feedback keeps us honest.",
+	"closing": "Thanks for your patience, {{name}}. Good luck out there!",
+	"offlineNotice": "We're away from the desk right now. Leave a message and we'll get back to you first thing tomorrow.",
+	"warning": "Careful: deleting this trip also removes {{photos}} photos, and we won't be able to recover them.",
+	"transfer": "Hold tight for a second — I'm opening another window.",
+	"quickReplies": [
+		"A trip is missing from my log",
+		"I think I was charged twice",
+		"Something else"
+	]
+}

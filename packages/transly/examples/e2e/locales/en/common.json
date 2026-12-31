@@ -1,0 +1,10 @@
+{
+	"hello": "Hello",
+	"nested": {
+		"world": "World"
+	},
+	"actions": {
+		"save": "Save",
+		"cancel": "Cancel"
+	}
+}

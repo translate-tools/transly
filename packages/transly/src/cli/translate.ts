@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { getCacheDir } from '../cache';
 import { DEFAULT_CONCURRENCY } from '../concurrency';
 import { loadConfig } from '../config';
-import { createDefaultTranslator } from '../defaultTranslator';
 import { translateChunk } from '../llm';
 import { ProgressRenderer } from '../progressRenderer';
 import { runTranslation } from '../runner';
@@ -62,7 +61,13 @@ export default function (program: Command) {
 			let translator = config.translateChunk;
 			if (!translator) {
 				if (config.llm) translator = translateChunk;
-				else translator = createDefaultTranslator();
+				else {
+					// Loaded on demand: the default translator pulls in anylang,
+					// which unrelated commands and LLM runs don't need
+					const { createDefaultTranslator } =
+						await import('../defaultTranslator');
+					translator = createDefaultTranslator();
+				}
 			}
 
 			try {

@@ -1,0 +1,8 @@
+{
+	"limit": "Limit exceeded",
+	"missing": "Something is missing",
+	"invalid": "That doesn't add up",
+	"broke": "The line broke",
+	"expired": "This offer has expired",
+	"retry": "Please try again"
+}

@@ -1,6 +1,6 @@
 {
 	"name": "transly",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "i18n CLI that translates JSON locale files incrementally with an LLM or free machine translation — content-hash cache skips unchanged strings.",
 	"keywords": [
 		"i18n",
@@ -61,15 +61,17 @@
 		"build": "tsdown",
 		"test": "vitest",
 		"lint:package": "npx --yes publint .publish",
+		"e2e:pack": "npm run build && npm pack .publish && mv transly-*.tgz transly.tgz",
+		"e2e": "npm run e2e:pack && smokehouse",
+		"e2e:llm": "npm run e2e:pack && smokehouse --config smoke.llm.config.yml",
 		"release": "vitest run && npm run build && npm run lint:package && npm publish .publish",
-		"example": "cd examples/free && tsx ../../src/cli translate",
-		"preview": "cd examples/free && tsx ../../dist/cli translate",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
 		"anylang": "^5.0.3",
 		"commander": "^14.0.0",
 		"find-up": "^8.0.0",
+		"jiti": "^2.7.0",
 		"openai": "^6.34.0",
 		"zod": "^4.6.7"
 	},
@@ -77,7 +79,8 @@
 		"@types/node": "^22.0.0",
 		"dotenv": "^17.4.2",
 		"memfs": "^4.0.0",
-		"tsdown": "^0.12.0",
+		"smokehouse": "^0.10.0",
+		"tsdown": "^0.23.13",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"
 	},

@@ -7,7 +7,10 @@ chiamo
 coroutines
 deepseek
 destructured
+extensionless
 feld
+inlined
+jiti
 langs
 mimo
 minuti
@@ -19,7 +22,10 @@ qwen
 readme
 recurse
 sayhi
+subpath
+subpaths
 transly
+transpiles
 tschüss
 unescaped
 unflatten
