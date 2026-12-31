@@ -1,0 +1,11 @@
+{
+	"termsTitle": "Terms of Service",
+	"acceptance": "By creating an account you agree to these terms. If you do not agree, you must not use the service.",
+	"subscription": "Subscriptions renew automatically at the end of each billing period unless cancelled at least {{hours}} hours before the renewal date. Fees already paid are non-refundable except where the law requires otherwise.",
+	"yourData": "You retain ownership of the catches, photos and notes you upload. We process them solely in order to operate the service and never sell them to third parties.",
+	"liability": "The service is provided \"as is\". We do not warrant the accuracy of tide tables, weather forecasts or fishing advice, and you fish at your own risk.",
+	"termination": "We may suspend or terminate your account if you breach these terms, use the service unlawfully, or share access with more people than your plan allows.",
+	"changes": "We may update these terms. Where a change materially affects your rights, we will notify {{email}} at least {{days}} days before it takes effect.",
+	"contact": "Questions about these terms may be sent to {{email}}. We aim to reply within {{days}} working days.",
+	"copyright": "© {{year}} Tidewater Ltd. All rights reserved."
+}

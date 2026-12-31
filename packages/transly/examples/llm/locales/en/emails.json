@@ -1,8 +1,24 @@
 {
-	"subject": "Your statement is ready",
-	"greeting": "Hi {{name}}",
-	"opening": "Fresh from the source",
-	"offer": "Hook, line, and sinker",
-	"closing": "See you at the bank",
-	"invite": "Share a toast with us"
+	"welcome": {
+		"subject": "Welcome aboard, {{name}} — your first trip is on us",
+		"greeting": "Hi {{name}},",
+		"body": "Thanks for joining Tidewater. We built it for anglers who would rather be on the water than wrestling with a spreadsheet, so the app keeps your log, the tides and the forecast in one tidy place. Tell us which river you call home and we'll show you what's biting this week.",
+		"cta": "Plan your first trip",
+		"closing": "See you on the bank,",
+		"signature": "The Tidewater crew"
+	},
+	"receipt": {
+		"subject": "Your receipt for {{plan}} ({{amount}})",
+		"body": "We charged {{amount}} to the card ending {{last4}} on {{date}} for the {{plan}} plan. It renews on {{renewDate}}, and you can cancel any time before then — no phone calls, no hoops to jump through.",
+		"taxNote": "Prices are shown in {{currency}}; tax depends on where you fish.",
+		"cta": "View invoice",
+		"footer": "Not sure this was you? Tell us within {{days}} days and we'll sort it out, no questions asked."
+	},
+	"season": {
+		"subject": "{{season}} opens soon — {{count}} rivers near {{region}} are ready for you",
+		"body": "The {{season}} season starts in {{days}} days, and last year the permits for {{topRiver}} ran out in a single weekend. We put together a short checklist — rod licence, boots, the lot — so nothing gets left on the kitchen table.",
+		"cta": "See the checklist",
+		"closing": "Tight lines, {{name}}!",
+		"footer": "You're receiving this because you switched on season reminders. Turn them off any time in Settings → Notifications."
+	}
 }

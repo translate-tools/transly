@@ -1,0 +1,23 @@
+{
+	"hero": {
+		"eyebrow": "For people who would rather be fishing",
+		"headline": "Every trip, every tide, every catch — in one place",
+		"subhead": "Tidewater is a fishing log that fits in your pocket. It reads the forecast, tracks the tide for your river and keeps your catches in order, so the only thing you have to remember is which fly worked.",
+		"cta": "Start logging — it's free"
+	},
+	"features": {
+		"tide": "Tide tables for {{count}} rivers, refreshed every hour, with a plain-English note on when the fish will actually be moving.",
+		"forecast": "A {{days}}-day forecast written by anglers, not by a machine that has never held a rod.",
+		"log": "Log a catch in {{seconds}} seconds: a photo, the fly, the water and a line or two. It's on your laptop before you've packed the car."
+	},
+	"testimonial": {
+		"quote": "I used to scribble my catches on the back of a receipt and lose it in the car. Now I open Tidewater, tap twice and my whole season is there. It's a piece of cake.",
+		"author": "{{name}}, {{years}} seasons on the {{river}}"
+	},
+	"faq": {
+		"free": "The free plan covers one river and one seat, forever. No card, no trial that quietly turns into a bill.",
+		"cancel": "Cancelling takes two taps, and nobody will ring you to talk you out of it. Your log stays yours.",
+		"offline": "Bad signal? Log it anyway. Everything works offline and syncs the moment you're back in the car park."
+	},
+	"footer": "Built by a small team who would rather be on the water. Questions, complaints or a good fishing story: hit reply and a human will answer."
+}
